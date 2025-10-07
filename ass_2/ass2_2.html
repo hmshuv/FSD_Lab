@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM and jQuery Example</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    #demo { color: blue; }
+  </style>
+</head>
+<body>
+
+  <p id="demo">Hello World!</p>
+  <button onclick="changeContent()">Change Text</button>
+  <button id="imgBtn">Change Image</button><br><br>
+  <img id="myImage" src="old.jpeg" width="100">
+
+  <script>
+    function changeContent() {
+      document.getElementById("demo").innerHTML = "Text Changed using DOM!";
+      document.getElementById("demo").style.color = "red";
+    }
+
+    
+    document.getElementById("imgBtn").onclick = function() {
+      document.getElementById("myImage").src = "new.jpeg";
+    }
+
+    
+    let newNode = document.createTextNode(" - Added via DOM");
+    document.getElementById("demo").appendChild(newNode);
+
+    // jQuery examples
+    $(document).ready(function() {
+      $("button").eq(0).text("Changed with jQuery"); 
+      $("body").css("background-image", "url('bg.jpg')");
+      $("#demo").attr("title", "Tooltip via jQuery"); 
+    });
+  </script>
+
+</body>
+</html>

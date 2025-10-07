@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration Form</title>
+  <style>
+    body { font-family: Arial; background: #f2f2f2; padding: 20px; }
+    form { background: white; padding: 20px; width: 300px; margin: auto; border-radius: 10px; }
+    input { margin: 10px 0; padding: 8px; width: 100%; }
+    .error { color: red; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <form id="regForm">
+    <h2>Student Registration</h2>
+    <input type="text" id="username" placeholder="Username"><br>
+    <span id="userErr" class="error"></span>
+    
+    <input type="text" id="email" placeholder="Email"><br>
+    <span id="emailErr" class="error"></span>
+    
+    <input type="text" id="phone" placeholder="Phone Number"><br>
+    <span id="phoneErr" class="error"></span>
+    
+    <input type="password" id="password" placeholder="Password"><br>
+    <span id="passErr" class="error"></span>
+    
+    <input type="password" id="confirmPassword" placeholder="Confirm Password"><br>
+    <span id="cpassErr" class="error"></span>
+    
+    <button type="button" onclick="validateForm()">Register</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      let username = document.getElementById("username").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let password = document.getElementById("password").value;
+      let confirmPassword = document.getElementById("confirmPassword").value;
+
+      let valid = true;
+
+     
+      if(username === "") { document.getElementById("userErr").innerHTML="Username required"; valid=false; }
+      else document.getElementById("userErr").innerHTML="";
+
+      
+      let emailRegex = /^[a-zA-Z0-9._]+@[a-z]{3,}\.[a-z]{2,3}$/;
+      if(!emailRegex.test(email)) { document.getElementById("emailErr").innerHTML="Invalid Email"; valid=false; }
+      else document.getElementById("emailErr").innerHTML="";
+
+      
+      let phoneRegex = /^[0-9]{10}$/;
+      if(!phoneRegex.test(phone)) { document.getElementById("phoneErr").innerHTML="Invalid Phone"; valid=false; }
+      else document.getElementById("phoneErr").innerHTML="";
+
+      
+      let passRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[&$#@]).{7,}$/;
+      if(!passRegex.test(password)) { document.getElementById("passErr").innerHTML="Weak Password"; valid=false; }
+      else document.getElementById("passErr").innerHTML="";
+
+      
+      if(password !== confirmPassword) { document.getElementById("cpassErr").innerHTML="Passwords do not match"; valid=false; }
+      else document.getElementById("cpassErr").innerHTML="";
+
+      if(valid) alert("Form Submitted Successfully!");
+    }
+  </script>
+</body>
+</html>
