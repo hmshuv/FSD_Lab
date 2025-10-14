@@ -1,0 +1,18 @@
+{
+  "name": "blog-post-management-system",
+  "version": "1.0.0",
+  "description": "A full-stack blog post management system with React frontend and Express backend",
+  "main": "server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm start",
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "keywords": ["blog", "react", "express", "mongodb", "fullstack"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
